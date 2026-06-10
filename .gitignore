@@ -11,7 +11,13 @@ wheels/
 
 # Secrets
 .env
+backend/.env
 
 # Data and notebooks
 data/
+backend/data/
 .ipynb_checkpoints/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/

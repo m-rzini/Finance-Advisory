@@ -1,0 +1,29 @@
+services:
+  # ── Backend: FastAPI ──────────────────────────────────────────────────────────
+  - type: web
+    name: robo-advisor-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false          # Set as a secret in the Render dashboard
+      - key: ALLOWED_ORIGINS
+        sync: false          # Set to your Render static site URL, e.g. https://robo-advisor-frontend.onrender.com
+      - key: HF_HOME
+        value: /tmp/huggingface
+
+  # ── Frontend: React/Vite static site ─────────────────────────────────────────
+  - type: static
+    name: robo-advisor-frontend
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false          # Set to your backend URL, e.g. https://robo-advisor-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
