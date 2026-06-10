@@ -15,7 +15,8 @@ services:
         value: /tmp/huggingface
 
   # ── Frontend: React/Vite static site ─────────────────────────────────────────
-  - type: static
+  - type: web
+    env: static
     name: robo-advisor-frontend
     rootDir: frontend
     buildCommand: npm install && npm run build
